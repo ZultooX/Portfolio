@@ -7,9 +7,9 @@
             "Role": "Game Programmer Intern",
             "TimeSpan": "Oct 2025 – May 2026",
             "Info": [
-                "Adapted four released Unity games (Neanderthal, Greenland, High Frontier 4 All and Pax Viking Junior) into free-to-play versions with Google AdMob.",
+                "Turned four released Unity games (Neanderthal, Greenland, High Frontier 4 All and Pax Viking Junior) into free-to-play versions with Google AdMob.",
                 "Prototyped moving the games' online backend from AWS to Firebase.",
-                "Worked on checkpoints and on-hit combat VFX for <i>Dino Dynasty Evolved</i> in Unreal Engine 5."
+                "Worked on the checkpoint system and on-hit combat VFX for <i>Dino Dynasty Evolved</i> in Unreal Engine 5."
             ],
             "LinkButtons": [
                 {
@@ -59,7 +59,7 @@
             "TimeSpan": "Aug 2020 – Jun 2023",
             "BackgroundColor": "rgb(0, 0, 0)",
             "Info": [
-                "Studied C# and Unity game development, including projects with artists.",
+                "Studied C# and Unity game development, and made games together with artists.",
                 "Awarded Game Developer of the Year at graduation."
             ],
             "LinkButtons": []

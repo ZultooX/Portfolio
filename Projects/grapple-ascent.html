@@ -37,8 +37,8 @@
             <a href="https://zultoox.itch.io/grapple-ascent-gmtk2024" class="a-href-style" target="_blank"
                 rel="noopener">itch.io</a>.
             <br><br>
-            The jam's theme was "Built to Scale". My team interpreted it as a yo-yo built to scale a mountain, and
-            since a finite mountain is no fun, we made it infinite.
+            The theme was "Built to Scale". We read it as a yo-yo built to scale a mountain, and since a mountain
+            with a top is a mountain you eventually stop playing, we made it endless.
         </div>
 
 
@@ -74,9 +74,9 @@
 
         <div class="project-text">
             <ul class="step-list">
-                <li><b>Procedural tower generation:</b> generated the endless mountain the yo-yo climbs.</li>
-                <li><b>Gameplay features:</b> implemented gameplay features.</li>
-                <li><b>UI:</b> built the game's user interface.</li>
+                <li><b>World generation:</b> all of it. The endless mountain, the boulders and stones around it,
+                    and the paths they form.</li>
+                <li><b>UI:</b> the game's user interface.</li>
             </ul>
         </div>
 
@@ -88,15 +88,15 @@
         </div>
 
         <div class="project-text">
-            The tower generation is simple but dynamic. It starts by creating the main tower piece with a random
-            orientation, within a min-max range set by the biome, so every tower feels unique.
+            In a three-day jam the generation had to be simple, so it is. It starts by placing the main tower piece
+            with a random rotation, kept inside a min-max range that each biome sets, so no two climbs look the same.
             <br><br>
-            Then flying boulders and stones are placed around the mountain, forming natural climbing paths. They make
-            the terrain more engaging and give the player strategic routes up the tower.
+            Then it scatters floating boulders and stones around the mountain. These are what you actually grapple
+            onto, and the way they're spread out gives you a few different routes to choose between on the way up.
             <br><br>
-            The generation doesn't check whether stones end up too close together, which could in theory create an
-            impassable section. After many players tried the game on itch.io, we concluded the chance was small
-            enough not to noticeably affect the experience.
+            There's one shortcut I knowingly took: nothing checks whether stones end up too close together, so in
+            theory you could get a section you can't get past. After a lot of people had played it on itch.io, we
+            decided it happened rarely enough that it wasn't worth fixing during the jam.
         </div>
 
 

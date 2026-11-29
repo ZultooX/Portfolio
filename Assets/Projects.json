@@ -48,7 +48,7 @@
             "Thumbnail": "Assets/Images/Projects/Thumbnails/TgaSpecialization.png",
             "Title": "FABRIK Hand Animation",
             "HtmlPage": "Projects/procedural-hand-animations",
-            "Description": "Recreating <a class=\"a-href-style\" href=\"https://youtu.be/dlQqiJYdyYM\">Uncharted 4's</a> procedural hand animations using FABRIK in my custom graphics engine, developed during my specialization at The Game Assembly.",
+            "Description": "Recreating <a class=\"a-href-style\" href=\"https://youtu.be/dlQqiJYdyYM\">Uncharted 4's</a> procedural hand animations with FABRIK in my own C++ engine. My specialization project at The Game Assembly.",
             "SystemsUsed": [
                 {
                     "Name": "C++",
@@ -77,7 +77,7 @@
             "Thumbnail": "Assets/Images/Projects/Thumbnails/IonInternshipGames.png",
             "Title": "Game Ad Integration",
             "HtmlPage": "Projects/game-ad-integration",
-            "Description": "Added free-to-play monetization to four of ION Game Design's released titles with Google AdMob, and prototyped moving their online backend from AWS to Firebase.",
+            "Description": "Turned four of ION Game Design's released games into free-to-play versions with Google AdMob, and prototyped moving their online backend from AWS to Firebase.",
             "SystemsUsed": [
                 {
                     "Name": "C#",
@@ -102,7 +102,7 @@
             "Thumbnail": "Assets/Images/Projects/Thumbnails/DinoDynastyEvolved.jpg",
             "Title": "Dino Dynasty Evolved",
             "HtmlPage": "Projects/dino-dynasty-evolved",
-            "Description": "A stylized 3D action-adventure released on Steam. As a gameplay programmer at ION Game Design I worked on checkpoints, on-hit combat VFX, bug fixes and optimization.",
+            "Description": "A stylized 3D action-adventure released on Steam. As a gameplay programmer at ION Game Design I worked on the checkpoint system, on-hit combat VFX, bug fixes and optimization.",
             "SystemsUsed": [
                 {
                     "Name": "Unreal Engine 5",
@@ -127,7 +127,7 @@
             "Thumbnail": "Assets/Images/Projects/Thumbnails/GrappleAscent.jpg",
             "Title": "Grapple Ascent",
             "HtmlPage": "Projects/grapple-ascent",
-            "Description": "A GMTK Game Jam 2024 game about a yo-yo scaling an endless mountain. I built the procedural mountain generation, gameplay features and UI.",
+            "Description": "A GMTK Game Jam 2024 game about a yo-yo climbing an endless mountain. I built all of the world generation and the UI.",
             "SystemsUsed": [
                 {
                     "Name": "Unity",

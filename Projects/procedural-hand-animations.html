@@ -32,15 +32,16 @@
 
     <div class="page-middle-offseter">
         <div class="project-text">
-            During the second year at The Game Assembly we have a specialization course that lets us dive deeper
-            into a topic of our choice. I chose to explore how procedural animation can make gameplay more
-            immersive.
+            In the second year at The Game Assembly you get a specialization course where you pick one topic and go
+            deep on it. I picked procedural animation, because I wanted to see how much it could do for making a
+            character feel present in the world.
             <br><br>
-            I implemented inverse kinematics with the FABRIK algorithm and used it to animate a skeleton. My goal was
-            to recreate the subtle hand animations in
+            The goal was to recreate the subtle hand animations from
             <a href="https://youtu.be/dlQqiJYdyYM" class="a-href-style" target="_blank" rel="noopener">Uncharted 4:
-                A Thief's End</a>, the small movements that add realism and presence. The whole project was built in
-            my own C++ engine, <a href="/Projects/zengine" class="a-href-style">Zengine</a>, using DirectX 11.
+                A Thief's End</a>, where Drake's hand reaches out and touches walls as he moves past them. Small
+            details like that make a huge difference. I implemented inverse kinematics with the FABRIK algorithm and
+            used it to drive a skeleton, all in my own C++ engine,
+            <a href="/Projects/zengine" class="a-href-style">Zengine</a>, on DirectX 11.
         </div>
 
 
@@ -73,14 +74,12 @@
         </div>
 
         <div class="project-text">
-            FABRIK is well suited to games. Compared to other inverse kinematics methods it balances efficiency and
-            accuracy, which makes it a good fit for real-time use where performance matters.
+            FABRIK is fast and accurate enough for real-time use, which is what you want in a game.
             <br><br>
-            It has one big limitation: it only works with positions, so rotations have to be handled separately.
-            That adds complexity for 3D skeletal animation, where orientation matters.
+            The catch is that it only solves positions. It tells you where each joint should be, not which way it
+            should face, so for a 3D skeleton you have to work out the rotations yourself.
             <br><br>
-            Despite that, FABRIK is one of the simplest IK methods to implement, which made it a practical choice for
-            a short course.
+            Even so, it's one of the simplest IK methods to implement, and with eight weeks that mattered.
         </div>
 
 
@@ -91,9 +90,9 @@
         </div>
 
         <div class="project-text">
-            Solving positions is straightforward: run the two passes for a number of iterations. One iteration was
-            enough for my joint chain, but longer chains needed more. Each chain also has a flag that decides whether
-            the target is in the chain's local space or in world space using the model's transform.
+            This part is straightforward: run two passes, repeated for a number of iterations. One iteration was
+            enough for the arm, but longer chains needed more. Each chain also has a flag for whether its target is
+            in the chain's local space or in world space, using the model's transform.
             <ul class="step-list">
                 <li><b>Backward pass:</b> starts at the end effector and moves toward the root, so the end effector
                     reaches the target while segment lengths stay the same.</li>
@@ -110,15 +109,15 @@
         </div>
 
         <div class="project-text">
-            This was the hardest part. I struggled with which space the positions should be calculated in, and which
-            space would make the rotation math easier.
+            This was the hardest part. I went back and forth on which space the positions should be calculated in,
+            and which one would make the rotation maths easier.
             <br><br>
-            The solution was a SolveRotation step that runs after the positions are updated. It goes through each
-            joint except the last and rotates it to point at the next joint in the chain. For the last joint, the
-            chain stores a parameter where you can set the rotation yourself with Euler angles.
+            What worked in the end was a separate <span class="inline-code">SolveRotation</span> step that runs
+            after the positions are solved. It goes through every joint except the last and rotates it to point at
+            the next one in the chain. The last joint has nothing to point at, so the chain has a parameter where
+            you set its rotation yourself with Euler angles.
             <br><br>
-            The rotations use quaternions, which keeps them smooth and avoids gimbal lock, so the joints end up with
-            both correct positions and natural orientations.
+            The rotations themselves are quaternions, so they blend smoothly and don't suffer from gimbal lock.
         </div>
 
 
@@ -129,9 +128,9 @@
         </div>
 
         <div class="project-text">
-            I brought the physics engine I made in
-            <a href="/Projects/boom" class="a-href-style">Project 7</a> into my own engine. A raycast is cast from the
-            lower right side of the body, and the IK target is set to wherever the ray hits.
+            To know where the hand should go, I brought over the physics engine I wrote for
+            <a href="/Projects/boom" class="a-href-style">B.O.O.M</a>. A ray is cast out from the lower right side of
+            the body, and wherever it hits becomes the hand's IK target.
         </div>
 
         <div class="project-text content-image-holder" style="width: 80%;">
@@ -147,9 +146,9 @@
         </div>
 
         <div class="project-text">
-            Right now the ray moves at a fixed distance from the body, which makes the animation feel unnatural.
-            Instead, I want the ray's origin to follow at a fixed distance and gradually correct itself toward the
-            center of the body over time. That would prevent sudden movements and make transitions more fluid.
+            Right now the ray is locked at a fixed distance from the body, so the hand snaps around more than it
+            should. What I'd do next is let the ray's origin trail behind and drift back towards the centre of the
+            body over time. That would smooth out the sudden jumps.
         </div>
 
 
@@ -160,11 +159,9 @@
         </div>
 
         <div class="project-text">
-            Working with FABRIK was a fun and rewarding challenge. It gave the character life and added the extra
-            polish that makes animation feel natural and responsive. Some parts were tricky, like figuring out
-            rotations and getting everything into the right space, but seeing the joints move naturally in real time
-            made it worth it. I still want to make the raycasting behave more naturally, but overall I'm really happy
-            with how it turned out.
+            The rotations and all the space conversions took far longer than I expected. But watching the hand move on its
+            own in real time made it worth it. I'd still like to fix the raycasting so it
+            moves more naturally, but I'm proud of where it ended up.
         </div>
 
 

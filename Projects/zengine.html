@@ -62,10 +62,10 @@
         </div>
 
         <div class="project-text">
-            During the course I wanted to test values like lighting and camera settings without rebuilding the engine
-            every time. So I integrated ImGui and added sliders, buttons and input fields for adjusting things like
-            light intensity and camera position while the engine was running. Seeing changes instantly, without
-            stopping or recompiling, made testing much faster and cut down a lot of waiting.
+            During the course I got tired of rebuilding the engine every time I wanted to try a different light or
+            camera setting. So I added ImGui, with sliders, buttons and input fields for things like light intensity
+            and camera position, all adjustable while the engine is running. Being able to see a change straight
+            away, without stopping or recompiling, cut out most of the waiting.
         </div>
 
 
@@ -81,9 +81,9 @@
             misses. Logic lives in systems, which share an <span class="inline-code">ISystem</span> interface so they
             can be stored together.
             <br><br>
-            Building it taught me a lot about working with entities instead of game objects. In the end I prefer
-            component systems where the logic lives inside the components. In my implementation the logic for several
-            components often ended up in the same system, which made the code harder to follow.
+            Building it taught me a lot about thinking in entities instead of game objects. It also taught me that I
+            prefer the other approach, where logic lives inside the components. In mine, the logic for several
+            components kept ending up in the same system, and that made the code harder to follow.
         </div>
 
 
@@ -94,17 +94,16 @@
         </div>
 
         <div class="project-text">
-            I wanted an easier way to give shaders textures and variables without writing a custom buffer for each
-            one. DirectX 11 has shader reflection, which lets you read every texture and buffer bound to a shader
-            program.
+            I didn't want to write a custom buffer every time a shader needed a new texture or variable. DirectX 11
+            has shader reflection, which lets you ask a shader program which textures and buffers it uses.
             <br><br>
             One catch is that variables have to be inside a constant buffer to be reflected. So the engine looks for a
             buffer named <span class="inline-code">PublicContainer</span> in each shader and reads the variables from
             it.
             <br><br>
             To avoid reflecting the shader every time it loads, the reflected textures, variables and buffers are
-            saved to a material file. On later loads the engine just reads the material file and reapplies the
-            values, which saves redundant work and makes shader management more flexible.
+            saved to a material file. After the first load the engine just reads that file and reapplies the values,
+            without reflecting the shader again.
         </div>
 
 

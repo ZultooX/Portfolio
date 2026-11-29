@@ -36,13 +36,12 @@
             symbiotic alliance to topple your dystopian city from the ground up, deflecting, attacking and navigating
             platforms all the way to the top.
             <br><br>
-            This project quickly became one of my favorites, because it marked the move from Unity to The Game
-            Assembly's own C++ engine, TGE. TGE has very few built-in systems, so we had to build many features from
-            the ground up, including collisions and physics.
+            This is still one of my favourite projects, because it's where we moved from Unity to The Game Assembly's
+            own C++ engine, TGE. TGE gives you very little out of the box. Anything I'd have taken for granted in
+            Unity, like collisions or physics, someone on the team had to write, and I took both.
             <br><br>
-            Working that close to the metal was challenging but rewarding. It forced me to understand how game
-            systems work under the hood and to solve problems I would normally rely on an engine for. It gave me a
-            much stronger grasp of both C++ and engine architecture.
+            Not having an engine to lean on meant I had to understand how those systems actually work before I could
+            build them. It's the project where C++ and engine architecture really clicked for me.
         </div>
 
 
@@ -76,8 +75,9 @@
         </div>
 
         <div class="project-text">
-            My goal was a collision system that was easy for the rest of the team to use. I could reach that goal by
-            building it on top of ES, our component system.
+            I wanted collisions to be something the rest of the team didn't have to think about. So I built the system
+            on top of ES, our component system: to make something collide, you add a collider component to it, the
+            same way you'd add anything else.
         </div>
 
 
@@ -88,11 +88,12 @@
         </div>
 
         <div class="project-text">
-            I wanted a character controller that felt good and natural, so I wanted it to be physics based. TGE has
-            no physics engine, so I wrote one that only applies forces to objects, hence the name Force Engine.
+            I wanted the character to feel physical, with weight and momentum, so the controller had to be physics
+            based. TGE has no physics engine, so I wrote a small one that does exactly one thing: apply forces to
+            objects. Hence the name.
             <br><br>
-            The force engine also made it easy to separate overlapping colliders: just apply a force that pushes them
-            apart.
+            It turned out to solve another problem for free. When two colliders overlap, you push them apart with a
+            force, and the force engine takes care of the rest.
         </div>
 
 
@@ -103,10 +104,10 @@
         </div>
 
         <div class="project-text">
-            I wanted movement where the player accelerates smoothly in the direction of input up to a maximum speed.
-            It should feel responsive but natural, with a little inertia when changing direction. When there is no
-            input, the player gradually slows down instead of stopping abruptly, which makes the movement feel fluid
-            and dynamic.
+            The player speeds up towards a max speed in whatever direction you're holding, rather than snapping to
+            full speed. Changing direction carries a little inertia, and letting go of the controls slows you down over
+            a short distance instead of stopping dead. It responds right away but still feels like the character
+            has some weight.
         </div>
 
 

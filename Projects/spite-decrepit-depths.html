@@ -35,8 +35,9 @@
             Play as a capable but underestimated spellcasting scholar who will stop at nothing in her pursuit of
             knowledge, no matter if the undead await in the Decrepit Depths.
             <br><br>
-            For this project my group built our own custom C++ engine with DirectX 11, which came with both pros and
-            cons.
+            For this project my group built our own C++ engine on DirectX 11. That meant nothing came for free:
+            collisions, navigation, animation and rendering all had to be written by someone on the team, and a good
+            part of that ended up on my desk.
         </div>
 
 
@@ -65,15 +66,15 @@
         </div>
 
         <div class="project-text">
-            To make it easier for my group to add animations, I created a stack-based animation system. Animations are
-            pushed onto the stack and popped when their conditions are met.
+            I wanted adding animations to be easy for the rest of the group, so I built a stack-based animation
+            system. Animations are pushed onto a stack and popped off again when their condition stops being true.
+            Whatever is on top is what plays.
             <br><br>
-            For example, an idle animation is pushed first and stays indefinitely. When the player starts walking, a
-            walking animation is pushed on top and overrides the idle. When movement stops, the walking animation is
-            popped, and the idle animation shows again.
+            Idle goes on first and never leaves. When the player starts walking, walk is pushed on top and takes
+            over. When they stop, walk is popped and idle is showing again. Nobody has to write the transition back
+            to idle by hand.
             <br><br>
-            This keeps transitions smooth and makes animations simple and flexible to manage. The feedback I got on
-            it from the team was great.
+            The team picked it up quickly and liked working with it, which was the whole point.
         </div>
 
 
@@ -84,12 +85,12 @@
         </div>
 
         <div class="project-text">
-            We needed to check things like whether projectiles hit their target and whether the player was inside
-            specific regions. I implemented oriented bounding box (OBB) collisions, which are more accurate than
-            axis-aligned boxes for rotated objects.
+            We needed to know when a projectile hit something and when the player walked into a trigger area. I went
+            with oriented bounding boxes (OBBs) instead of axis-aligned ones, because a box that rotates with its
+            object fits much tighter.
             <br><br>
-            I used matrix transformations for OBB vs. OBB and OBB vs. sphere checks, with the separating axis theorem
-            (SAT) for precise results. The system ended up being crucial for bullets and event triggers.
+            OBB vs. OBB and OBB vs. sphere checks use matrix transforms and the separating axis theorem (SAT). In the
+            end every bullet hit and every event trigger in the game went through this system.
         </div>
 
 
@@ -100,9 +101,10 @@
         </div>
 
         <div class="project-text">
-            I wanted to learn more about the physics of light and how it interacts with materials, so I worked on
-            physically based rendering. Even early iterations showed key parts of PBR like Fresnel reflections and
-            roughness-based light scattering, and the foundation for realistic lighting was already taking shape.
+            I wanted to understand how light actually behaves when it hits different materials, so I took on
+            physically based rendering. The first versions already had Fresnel reflections and roughness-based
+            scattering working, the two parts that make a material read as metal, stone or cloth instead of flat
+            plastic.
         </div>
 
 

@@ -18,6 +18,9 @@ body {
 
     display: grid;
     justify-content: center;
+
+    /* Safety net against sideways scrolling. "clip" (unlike "hidden") keeps position: sticky working. */
+    overflow-x: clip;
 }
 
 ::selection {
@@ -115,7 +118,8 @@ a {
 
     position: fixed;
     top: 0;
-    width: 98vw;
+    left: 0;
+    width: 100%;
     height: 90px;
 
     backdrop-filter: blur(17px);
@@ -186,6 +190,8 @@ a {
 .bottom-bar {
     background-color: var(--surface-deep);
     width: 75vw;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
     height: fit-content;
 
     border-radius: 10px;
@@ -230,17 +236,11 @@ a {
 
 }
 
+/* Tablets and small laptops: 16px gutter, and buttons only as wide as their text
+   so all five always fit next to the ~ path. */
 @media (max-width: 1100px) {
-    .cpy-right {
-        font-size: 20px;
-    }
-
     .breadcrumb-console-bar {
-        font-size: 30px;
-    }
-
-    .breadcrumb-console-bar-cursor, .breadcrumb-link {
-        font-size: 22px;
+        width: calc(100% - 32px);
     }
 
     .top-button-holder{
@@ -248,21 +248,18 @@ a {
     }
 
     .top-button{
-        font-size: 24px;
-        padding-top: 5px;
-        transition: font-size 200ms, padding-top 200ms;
+        width: auto;
+        padding: 5px 12px 0px 12px;
     }
 
-    .top-button:hover{
-        padding-top: 2px;
-        font-size: 27px;
+    .bottom-bar {
+        width: calc(100vw - 32px);
     }
 }
 
-/* Phones: five 120px buttons don't fit, so let them shrink to their text. */
+/* Phones: smaller buttons, and the typed path is hidden to make room for them. */
 @media (max-width: 760px) {
     .top-button{
-        width: auto;
         padding: 5px 8px 0px 8px;
         font-size: 15px;
     }
@@ -274,6 +271,47 @@ a {
 
     .breadcrumb-base{
         display: none;
+    }
+}
+
+@media (max-width: 440px) {
+    .top-button,
+    .top-button:hover{
+        padding: 6px 6px 0px 6px;
+        font-size: 13px;
+    }
+}
+
+/* Phones: the footer stacks vertically and is centred.
+   !important is needed because BottomBar.js sets the email's margins inline. */
+@media (max-width: 700px) {
+    .bottom-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 8px 16px 20px 16px;
+        margin-top: 60px;
+    }
+
+    .bottom-bar > p {
+        margin: 0px 0px 12px 0px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .cpy-right {
+        margin-left: 0px;
+    }
+
+    .bottombar-separator {
+        display: none;
+    }
+
+    .bottom-all-icon-holder {
+        gap: 20px;
+    }
+
+    .bottom-icon {
+        margin: 0px;
     }
 }
 /* Plain list of links shown only when JavaScript is disabled. */

@@ -22,7 +22,7 @@
 
 .thumbnail{
     justify-self: center;
-    width: 800px;
+    width: min(800px, calc(100vw - 32px));
 
     margin-top: 60px;
     border-radius: 6px;
@@ -50,8 +50,10 @@
     font-size: 20px;
 }
 
+/* minmax(0, 1fr) keeps code blocks from stretching the page; they scroll inside their box instead. */
 .page-middle-offseter{
-    width: 1000px;
+    width: min(1000px, calc(100vw - 32px));
+    grid-template-columns: minmax(0, 1fr);
 
     display: grid;
     justify-self: center;
@@ -61,6 +63,8 @@
     display: flex;
     justify-self: center;
     width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 22px;
 }
 
@@ -255,17 +259,53 @@
     .title-text {
         justify-self: center;
     }
-    .thumbnail {
-        width: 80%;
-    }
 }
 
-@media (max-width: 1100px) {
-    .content-image-holder,
-    .page-middle-offseter {
-        width: 80%;
+/* Phones: the title sits at the top of the page instead of floating over the text,
+   and text is left-aligned because justified text leaves big gaps in a narrow column. */
+@media (max-width: 700px) {
+    .text-thumbnail-container{
+        margin-top: 100px;
     }
-    .thumbnail {
-        width: 70%;
+
+    .title-text-holder{
+        position: static;
+        width: 100%;
+        margin-top: 0px;
+
+        display: grid;
+        font-size: 1.5em;
+        text-align: center;
+    }
+
+    .title-text{
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .thumbnail{
+        margin-top: 24px;
+        margin-bottom: 30px;
+    }
+
+    .project-text{
+        text-align: left;
+        word-spacing: normal;
+        font-size: 17px;
+        line-height: 28px;
+        padding: 16px;
+    }
+
+    .content-image-holder{
+        padding: 14px;
+    }
+
+    .title-holder{
+        margin-top: 60px;
+    }
+
+    .code-block{
+        font-size: 14px;
+        line-height: 21px;
     }
 }

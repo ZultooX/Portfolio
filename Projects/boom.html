@@ -35,9 +35,9 @@
             Clear the bio-nuclear research facility overtaken by robot scientists. Gun them down before they launch a
             ballistic missile that will exterminate all of humanity.
             <br><br>
-            In this project we had to implement physics using a physics library. I chose NVIDIA PhysX for its
-            efficiency and robust simulation features. It let me handle collisions, gravity and object interactions
-            smoothly, which made the gameplay feel more realistic and responsive.
+            The brief said we had to use a physics library. I picked NVIDIA PhysX and ended up owning the team's
+            whole physics layer: collisions, gravity, and everything else that let objects in the game push, fall and
+            bump into each other.
         </div>
 
 
@@ -64,12 +64,11 @@
         </div>
 
         <div class="project-text">
-            This took up most of my time on the project. I wanted the engine to be easy for the rest of the team to
-            use, so they had to do as little work as possible on their own.
+            This took most of my time on the project. My goal was that nobody else on the team should have to learn
+            PhysX. They should be able to give an object physics and have it just work.
             <br><br>
-            The first iteration already supported creating and deleting multiple actors at runtime, with a working
-            cleanup process for proper memory management. It was a crucial milestone in making the game world more
-            dynamic and interactive.
+            The first version could already create and delete actors while the game was running and clean up after
+            itself, which a shooter full of enemies and projectiles needs from day one.
         </div>
 
 
@@ -80,12 +79,12 @@
         </div>
 
         <div class="project-text">
-            As I learned more about PhysX and how it works, I reworked the engine twice to improve performance. The
-            first rework optimized physics calculations and collision detection. The second improved scalability and
-            made it interact more smoothly with other game systems. Each iteration made the engine more efficient and
-            responsive.
+            The more I learned about how PhysX actually works, the more I saw what I'd done wrong the first time, so I
+            rebuilt the engine twice. The first rework made the physics and collision checks faster. The second made
+            it hold up better as the number of objects grew, and made it easier for the rest of the game's systems to
+            hook into.
             <br><br>
-            I later brought this physics engine into my own engine for my
+            It was good enough that I took it with me afterwards: I brought it into my own engine for my
             <a href="/Projects/procedural-hand-animations" class="a-href-style">FABRIK specialization</a>.
         </div>
 
